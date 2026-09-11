@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chatbot PETSHOP</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-container {
+            width: 420px;
+            max-width: 95%;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.20);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            font-size: 14px;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+
+        .bot {
+            background: #e8f5e9;
+            color: #1b5e20;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user {
+            background: #2196f3;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .input-area button {
+            padding: 15px 20px;
+            border: none;
+            background: #2e7d32;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .input-area button:hover {
+            background: #1b5e20;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #777;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>🐾 PETSHOP</h1>
+            <p>Asistente virtual para mascotas</p>
+        </div>
+
+        <div class="messages" id="messages">
+
+            <div class="message bot">
+                ¡Hola! 👋 Bienvenido a PETSHOP.
+                Soy tu asistente virtual. ¿En qué puedo ayudarte?
+            </div>
+
+            <div class="welcome">
+                Puedes preguntar sobre productos, mascotas,
+                accesorios, pedidos o carrito.
+            </div>
+
+        </div>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Escribe tu pregunta..."
+            >
+
+            <button onclick="sendMessage()">
+                Enviar
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const messages = document.getElementById("messages");
+        const userInput = document.getElementById("userInput");
+
+
+        function addMessage(text, sender) {
+
+            const message = document.createElement("div");
+
+            message.classList.add("message");
+            message.classList.add(sender);
+
+            message.textContent = text;
+
+            messages.appendChild(message);
+
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+
+        function botResponse(input) {
+
+            const pregunta = input.toLowerCase();
+
+
+            if (
+                pregunta.includes("hola") ||
+                pregunta.includes("buenas")
+            ) {
+
+                return "¡Hola! 👋 Bienvenido a PETSHOP. Estoy aquí para ayudarte con información sobre nuestras mascotas, productos y servicios.";
+
+            }
+
+
+            else if (
+                pregunta.includes("petshop") ||
+                pregunta.includes("qué es")
+            ) {
+
+                return "PETSHOP es un proyecto orientado a la gestión y venta comercial de productos y artículos para mascotas.";
+
+            }
+
+
+            else if (
+                pregunta.includes("producto") ||
+                pregunta.includes("productos")
+            ) {
+
+                return "En PETSHOP puedes encontrar productos relacionados con el cuidado y bienestar de las mascotas.";
+
+            }
+
+
+            else if (
+                pregunta.includes("accesorio") ||
+                pregunta.includes("accesorios")
+            ) {
+
+                return "Sí. PETSHOP permite gestionar diferentes accesorios para mascotas, como productos para su cuidado y bienestar.";
+
+            }
+
+
+            else if (
+                pregunta.includes("mascota") ||
+                pregunta.includes("mascotas")
+            ) {
+
+                return "PETSHOP está pensado para atender las necesidades de diferentes tipos de mascotas mediante productos y accesorios.";
+
+            }
+
+
+            else if (
+                pregunta.includes("carrito")
+            ) {
+
+                return "El carrito permite agregar productos, eliminar productos y calcular el total de la compra.";
+
+            }
+
+
+            else if (
+                pregunta.includes("pedido") ||
+                pregunta.includes("pedidos")
+            ) {
+
+                return "El sistema PETSHOP permite gestionar los pedidos realizados por los clientes y consultar la información de la compra.";
+
+            }
+
+
+            else if (
+                pregunta.includes("comprar") ||
+                pregunta.includes("compra")
+            ) {
+
+                return "Para realizar una compra puedes seleccionar los productos, agregarlos al carrito y continuar con el proceso del pedido.";
+
+            }
+
+
+            else if (
+                pregunta.includes("pago") ||
+                pregunta.includes("pagar")
+            ) {
+
+                return "El módulo de pago permite gestionar la información relacionada con el pago de la compra.";
+
+            }
+
+
+            else if (
+                pregunta.includes("envio") ||
+                pregunta.includes("envío")
+            ) {
+
+                return "El sistema puede gestionar la información del envío, como la dirección de entrega y el estado del pedido.";
+
+            }
+
+
+            else if (
+                pregunta.includes("ayuda")
+            ) {
+
+                return "Claro 😊 Puedes preguntarme: ¿Qué es PETSHOP?, ¿qué productos tienen?, ¿cómo funciona el carrito?, ¿cómo hago un pedido? o ¿cómo funciona el pago?";
+
+            }
+
+
+            else if (
+                pregunta.includes("gracias")
+            ) {
+
+                return "¡Con mucho gusto! 🐾 Gracias por utilizar el asistente virtual de PETSHOP.";
+
+            }
+
+
+            else if (
+                pregunta.includes("salir") ||
+                pregunta.includes("adios") ||
+                pregunta.includes("adiós")
+            ) {
+
+                return "¡Gracias por visitar PETSHOP! 🐶🐱 ¡Hasta pronto!";
+
+            }
+
+
+            else {
+
+                return "Lo siento, todavía no tengo una respuesta para esa pregunta. Intenta preguntarme sobre mascotas, productos, accesorios, carrito, pedidos, pagos o envíos.";
+
+            }
+
+        }
+
+
+        function sendMessage() {
+
+            const text = userInput.value.trim();
+
+
+            if (text === "") {
+
+                return;
+
+            }
+
+
+            addMessage(text, "user");
+
+            userInput.value = "";
+
+
+            const respuesta = botResponse(text);
+
+
+            setTimeout(function() {
+
+                addMessage(respuesta, "bot");
+
+            }, 500);
+
+        }
+
+
+        userInput.addEventListener("keypress", function(event) {
+
+            if (event.key === "Enter") {
+
+                sendMessage();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
